@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CLA Web Developer — Vercel (Next.js)
 
-## Getting Started
+Portfolio statis + serverless untuk deploy di **Vercel**. Konten di `src/data/content.ts` (edit lalu commit).
 
-First, run the development server:
+## Lokal
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Push repo ini ke GitHub (mis. `cla-vercel`).
+2. [vercel.com](https://vercel.com) → **Add New Project** → import repo.
+3. Root Directory: folder proyek ini.
+4. Environment: `NEXT_PUBLIC_SITE_URL=https://cla.deardale.web.id`
+5. Deploy.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Domain
 
-## Learn More
+Di Vercel → **Settings → Domains** → tambah `cla.deardale.web.id`.
 
-To learn more about Next.js, take a look at the following resources:
+Di DNS IDCloudHost (domain `deardale.web.id`):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Tipe | Nama | Nilai |
+|------|------|--------|
+| **CNAME** | `cla` | `cname.vercel-dns.com` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+(Vercel akan menampilkan nilai pasti setelah domain ditambahkan—pakai yang mereka berikan.)
 
-## Deploy on Vercel
+## Catatan
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Admin CMS Filament **tidak** ikut versi ini; untuk CMS gunakan repo Laravel `cla-portofolio`.
+- Update WhatsApp/email di `src/data/content.ts` → `siteContact`.
