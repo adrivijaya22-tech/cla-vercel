@@ -36,7 +36,13 @@ export default async function ServiceDetailPage({ params }: PageProps<"/layanan/
 
   return (
     <>
-      <PageHero title={s.name} subtitle={s.short} eyebrow={locale === "id" ? "Layanan" : "Service"} />
+      <PageHero
+        title={s.name}
+        subtitle={s.short}
+        eyebrow={locale === "id" ? "Layanan" : "Service"}
+        image="/images/cla/Glossy Blue Tech Illustration Grid-3.png"
+        imageOpacity={0.3}
+      />
       <section className="py-16 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 lg:grid-cols-3 lg:gap-14 lg:px-8">
           <article className="lg:col-span-2">

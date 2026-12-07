@@ -23,6 +23,10 @@ export const metadata: Metadata = {
     locale: "id_ID",
     siteName: "CLA Web Developer",
   },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],
+  },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

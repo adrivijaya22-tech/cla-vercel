@@ -222,6 +222,105 @@ export const about = {
   },
 };
 
+export const pageHero = {
+  id: {
+    servicesTitle: "Layanan Pengembangan Website",
+    servicesSubtitle: "Solusi digital untuk bisnis, UMKM, dan profesional.",
+    portfolioTitle: "Project yang Telah Saya Kerjakan",
+    portfolioSubtitle: "Cuplikan website dan aplikasi web—termasuk demo yang ditandai jelas.",
+    portfolioCount: (n: number) => `${n} project dipublikasikan`,
+    processTitle: "Proses Pengembangan yang Jelas & Kolaboratif",
+    processSubtitle: "Setiap tahap punya tujuan dan komunikasi terjadwal.",
+    contactTitle: "Mari Diskusikan Proyek Anda",
+    contactSubtitle: "Ceritakan kebutuhan website atau aplikasi web—saya akan membalas secepatnya.",
+  },
+  en: {
+    servicesTitle: "Web Development Services",
+    servicesSubtitle: "Digital solutions for businesses and professionals.",
+    portfolioTitle: "Selected Projects",
+    portfolioSubtitle: "Website and web app work—including clearly marked demos.",
+    portfolioCount: (n: number) => `${n} projects published`,
+    processTitle: "Clear, Collaborative Process",
+    processSubtitle: "Every phase has a purpose and scheduled communication.",
+    contactTitle: "Let's Discuss Your Project",
+    contactSubtitle: "Tell me about your website or web app—I will reply as soon as possible.",
+  },
+};
+
+export const contactPage = {
+  id: {
+    channels: "Saluran kontak",
+    channelsHint: "Pilih cara yang paling nyaman untuk Anda.",
+    formTitle: "Formulir konsultasi",
+    formHint: "Isi detail proyek agar saya bisa memberi saran yang relevan.",
+    chatWhatsapp: "Chat WhatsApp",
+    locationTitle: "Lokasi kerja",
+    location: "Remote — seluruh Indonesia",
+    meeting: "Meeting online via Google Meet / Zoom",
+    response: "Biasanya membalas dalam 1×24 jam kerja",
+  },
+  en: {
+    channels: "Contact channels",
+    channelsHint: "Choose what works best for you.",
+    formTitle: "Consultation form",
+    formHint: "Share project details so I can give relevant advice.",
+    chatWhatsapp: "Chat on WhatsApp",
+    locationTitle: "Work location",
+    location: "Remote — Indonesia-wide",
+    meeting: "Online meetings via Google Meet / Zoom",
+    response: "Usually replies within one business day",
+  },
+};
+
+export const processPage = {
+  id: {
+    introTitle: "Dari ide pertama hingga website live",
+    introBody:
+      "Saya memandu Anda melalui empat fase utama. Detail setiap tahap dijelaskan di bawah—lebih lengkap daripada ringkasan singkat di halaman beranda.",
+    introBullets: [
+      { title: "Update berkala", body: "progress dicatat, bukan hanya janji di akhir." },
+      { title: "Scope terdokumentasi", body: "fitur dan batasan disepakati sebelum coding intensif." },
+      { title: "Ruang revisi wajar", body: "iterasi di titik review, bukan perubahan besar di menit terakhir." },
+    ],
+    stepsTitle: "Empat tahap utama",
+    stepsSubtitle: "Ikuti alur ini di setiap proyek website atau aplikasi web.",
+    expectTitle: "Yang bisa Anda harapkan",
+    expectCards: [
+      { title: "Satu kontak langsung", body: "Diskusi dengan developer yang mengerjakan proyek—bukan rantai email panjang." },
+      { title: "Checklist tiap fase", body: "Keluar dari konsultasi dengan rencana; keluar dari development dengan situs yang teruji." },
+      { title: "Fokus performa", body: "Kecepatan, SEO dasar, dan pengalaman mobile bukan tambahan di akhir—dibawa sejak awal." },
+    ],
+    techTitle: "Teknologi dalam alur kerja",
+    techSubtitle: "Stack yang umum dipakai saat development (sesuai kebutuhan proyek).",
+    ctaTitle: "Siap mulai tahap konsultasi?",
+    ctaBody: "Ceritakan tujuan bisnis Anda—saya bantu petakan scope dan estimasi langkah berikutnya.",
+    ctaBtn: "Jadwalkan Diskusi",
+  },
+  en: {
+    introTitle: "From first idea to a live website",
+    introBody:
+      "I guide you through four main phases. Each step is explained below—in more depth than the short summary on the home page.",
+    introBullets: [
+      { title: "Regular updates", body: "progress is recorded—not just promised at the end." },
+      { title: "Documented scope", body: "features and boundaries agreed before intensive coding." },
+      { title: "Fair revision windows", body: "iteration at review points, not major changes at the last minute." },
+    ],
+    stepsTitle: "Four main phases",
+    stepsSubtitle: "This flow applies to every website or web app project.",
+    expectTitle: "What you can expect",
+    expectCards: [
+      { title: "One direct contact", body: "Talk to the developer building your project—not a long email chain." },
+      { title: "Phase checklists", body: "Leave consultation with a plan; leave development with a tested site." },
+      { title: "Performance focus", body: "Speed, baseline SEO, and mobile UX from the start—not bolted on at the end." },
+    ],
+    techTitle: "Tech in the workflow",
+    techSubtitle: "Common stack during development (tailored per project).",
+    ctaTitle: "Ready for the consultation phase?",
+    ctaBody: "Share your business goals—I will help map scope and next steps.",
+    ctaBtn: "Schedule a Call",
+  },
+};
+
 export function t<T>(locale: Locale, map: Localized<T>): T {
   return map[locale];
 }

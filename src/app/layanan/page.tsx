@@ -1,26 +1,41 @@
+import Link from "next/link";
 import { getLocale } from "@/lib/locale";
-import { services } from "@/data/content";
+import { pageHero, services } from "@/data/content";
 import { PageHero } from "@/components/page-hero";
-import { CircleArrow } from "@/components/circle-arrow";
+import { ServiceIcon } from "@/components/service-icon";
 
 export default async function ServicesPage() {
   const locale = await getLocale();
-  const title = locale === "id" ? "Layanan Pengembangan Website" : "Web Development Services";
-  const subtitle =
-    locale === "id"
-      ? "Solusi digital untuk bisnis, UMKM, dan profesional."
-      : "Digital solutions for businesses and professionals.";
+  const h = pageHero[locale];
+  const learnMore = locale === "id" ? "Pelajari layanan" : "Learn more";
 
   return (
     <>
-      <PageHero title={title} subtitle={subtitle} eyebrow={locale === "id" ? "Layanan" : "Services"} image="/images/cla/Glossy Blue Tech Illustration Grid-3.png" />
-      <section className="py-16">
+      <PageHero
+        title={h.servicesTitle}
+        subtitle={h.servicesSubtitle}
+        eyebrow={locale === "id" ? "Layanan" : "Services"}
+        image="/images/cla/Glossy Blue Tech Illustration Grid-3.png"
+        imageOpacity={0.3}
+      />
+      <section className="py-16 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 md:grid-cols-2 lg:px-8">
           {services.map((service) => (
-            <article key={service.slug} className="cla-service-card group">
-              <h2 className="text-xl font-bold text-cla-navy">{service[locale].name}</h2>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-cla-muted">{service[locale].short}</p>
-              <CircleArrow href={`/layanan/${service.slug}`} label={service[locale].name} />
+            <article key={service.slug} className="cla-service-card group overflow-hidden !p-0">
+              <div className="flex h-44 items-center justify-center bg-gradient-to-br from-cla-light to-white px-6 text-center">
+                <ServiceIcon slug={service.slug} className="h-12 w-12 text-cla-primary opacity-90" />
+              </div>
+              <div className="flex flex-1 flex-col p-7">
+                <h2 className="text-xl font-bold text-cla-navy">{service[locale].name}</h2>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-cla-muted">{service[locale].short}</p>
+                <Link
+                  href={`/layanan/${service.slug}`}
+                  className="mt-6 inline-flex items-center gap-1 font-semibold text-cla-primary transition-colors duration-200 hover:underline"
+                >
+                  {learnMore}
+                  <span aria-hidden>&rarr;</span>
+                </Link>
+              </div>
             </article>
           ))}
         </div>

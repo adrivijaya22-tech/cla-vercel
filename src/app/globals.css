@@ -36,15 +36,53 @@ body {
 }
 
 .cla-service-card {
-  @apply flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg hover:shadow-cla-primary/15;
+  @apply flex flex-col rounded-2xl border border-slate-200 bg-white p-6;
+  box-shadow: 0 4px 24px -8px rgb(6 27 64 / 0.08);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.cla-service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(8 102 217 / 0.18);
+  box-shadow: 0 16px 40px -12px rgb(8 102 217 / 0.18);
 }
 
 .cla-portfolio-card {
-  @apply block overflow-hidden rounded-xl shadow-md transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cla-primary/20;
+  box-shadow: 0 8px 30px -12px rgb(6 27 64 / 0.12);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cla-portfolio-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px -12px rgb(8 102 217 / 0.2);
 }
 
 .cla-circle-arrow {
-  @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cla-primary/30 text-cla-primary transition group-hover:bg-cla-primary group-hover:text-white;
+  @apply inline-flex shrink-0 items-center justify-center leading-none;
+}
+
+.cla-circle-arrow--md {
+  @apply h-8 w-8;
+}
+
+.cla-circle-arrow--outline {
+  @apply rounded-full border border-cla-primary/30 text-cla-primary;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .cla-circle-arrow--outline,
+.cla-circle-arrow--outline:hover {
+  @apply border-cla-primary bg-cla-primary text-white;
+  transform: translateX(2px);
 }
 
 .cla-media-fade {
@@ -97,13 +135,217 @@ body {
   @apply border-cla-primary/60 shadow-[0_0_0_5px_rgb(8_102_217/0.22)];
 }
 
-.cla-why-hub__ring {
-  animation: cla-spin 11s linear infinite;
+/* Kenapa memilih — hub melingkar */
+.cla-why-hub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 22rem;
+  padding-top: 2.75rem;
 }
 
-@keyframes cla-spin {
+.cla-why-hub__ring {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 5.75rem;
+  height: 5.75rem;
+  margin-left: -2.875rem;
+  border-radius: 9999px;
+  border: 1px dashed rgb(8 102 217 / 0.35);
+  background: radial-gradient(circle, rgb(234 245 255 / 0.85) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cla-why-hub__ring::after {
+  content: "";
+  position: absolute;
+  inset: -0.35rem;
+  border-radius: inherit;
+  border: 1px solid rgb(0 200 255 / 0.18);
+  border-top-color: rgb(8 102 217 / 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cla-why-hub__ring {
+    animation: cla-why-hub-spin 11s linear infinite;
+  }
+
+  .cla-why-hub__ring::after {
+    animation: cla-why-hub-spin-rev 8s linear infinite;
+  }
+
+  .cla-why-hub__core {
+    animation: cla-why-hub-core-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes cla-why-hub-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes cla-why-hub-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes cla-why-hub-core-pulse {
+  0%,
+  100% {
+    box-shadow: 0 10px 28px -14px rgb(8 102 217 / 0.35);
+  }
+
+  50% {
+    box-shadow: 0 16px 40px -10px rgb(8 102 217 / 0.55);
+  }
+}
+
+.cla-why-hub__core {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.25rem;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  background: linear-gradient(160deg, #fff 0%, var(--color-cla-light) 100%);
+  box-shadow: 0 10px 28px -14px rgb(8 102 217 / 0.35);
+}
+
+.cla-why-hub__core-icon {
+  display: flex;
+  color: var(--color-cla-primary);
+}
+
+.cla-why-pill {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid rgb(226 232 240 / 0.95);
+  background: #fff;
+  padding: 0.55rem 0.7rem;
+  box-shadow: 0 8px 24px -16px rgb(8 102 217 / 0.22);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cla-why-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -14px rgb(8 102 217 / 0.28);
+}
+
+.cla-why-pill__icon {
+  display: flex;
+  height: 2.65rem;
+  width: 2.65rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: linear-gradient(145deg, var(--color-cla-light), #fff 60%);
+  color: var(--color-cla-primary);
+  box-shadow: 0 0 0 1px rgb(8 102 217 / 0.1) inset;
+}
+
+.cla-why-pill__text {
+  flex: 1;
+  text-align: left;
+}
+
+@media (min-width: 1024px) {
+  .cla-why-hub {
+    display: grid;
+    max-width: 46rem;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      ". top ."
+      "left center right"
+      ". bottom .";
+    column-gap: 0.85rem;
+    row-gap: 0.85rem;
+    align-items: center;
+    padding-top: 0;
+  }
+
+  .cla-why-hub__ring {
+    grid-area: center;
+    position: relative;
+    left: auto;
+    top: auto;
+    margin-left: 0;
+    width: 9.5rem;
+    height: 9.5rem;
+    justify-self: center;
+  }
+
+  .cla-why-hub__core {
+    grid-area: center;
+    z-index: 2;
+    margin: 0;
+    width: 4.25rem;
+    height: 4.25rem;
+    justify-self: center;
+    align-self: center;
+  }
+
+  .cla-why-hub__node {
+    z-index: 1;
+    width: 100%;
+    max-width: 15.5rem;
+  }
+
+  .cla-why-hub__node--top {
+    grid-area: top;
+    justify-self: center;
+    max-width: 18rem;
+  }
+
+  .cla-why-hub__node--bottom {
+    grid-area: bottom;
+    justify-self: center;
+    max-width: 18rem;
+  }
+
+  .cla-why-hub__node--left {
+    grid-area: left;
+    justify-self: end;
+  }
+
+  .cla-why-hub__node--right {
+    grid-area: right;
+    justify-self: start;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cla-why-hub {
+    max-width: 52rem;
+    column-gap: 1.1rem;
+  }
+
+  .cla-why-hub__node {
+    max-width: 17rem;
+  }
+
+  .cla-why-hub__node--top,
+  .cla-why-hub__node--bottom {
+    max-width: 20rem;
   }
 }
 
@@ -111,8 +353,27 @@ body {
   @apply inline-flex items-center rounded-full border border-cla-primary/20 bg-cla-light/90 px-3.5 py-1.5 text-[0.8125rem] font-medium text-cla-primary;
 }
 
-.cla-nav-dropdown {
-  padding-top: 0.35rem;
+.cla-nav-dropdown__panel {
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -6px) scale(0.98);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cla-nav-dropdown__panel--open {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.cla-nav-dropdown__bridge {
+  height: 0.5rem;
+}
+
+.cla-nav-dropdown__card {
+  transform-origin: top center;
 }
 
 .cla-value-icon {
@@ -174,11 +435,91 @@ body {
   @apply rounded-2xl border border-slate-200 bg-white px-7 py-6 shadow-[0_12px_40px_-20px_rgb(6_27_64/0.12)];
 }
 
+.cla-page-hero__art {
+  background-position: right 10% center;
+  background-size: min(52vw, 560px);
+}
+
+@media (max-width: 768px) {
+  .cla-page-hero__art {
+    background-position: center bottom;
+    background-size: 120% auto;
+  }
+}
+
+.cla-about-frame {
+  @apply overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-lg;
+}
+
+.cla-contact-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgb(226 232 240);
+  background: #fff;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 8px 28px -16px rgb(6 27 64 / 0.12);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+a.cla-contact-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(8 102 217 / 0.35);
+  box-shadow: 0 16px 40px -16px rgb(8 102 217 / 0.15);
+}
+
+.cla-contact-card--whatsapp {
+  border-color: rgb(16 185 129 / 0.35);
+  background: linear-gradient(135deg, #fff 0%, rgb(236 253 245 / 0.9) 100%);
+}
+
+.cla-contact-card__icon {
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: var(--color-cla-light);
+  color: var(--color-cla-primary);
+}
+
+.cla-contact-card__icon--wa {
+  background: rgb(209 250 229);
+  color: rgb(5 150 105);
+}
+
+.cla-contact-form-panel {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgb(226 232 240);
+  background: #fff;
+  box-shadow: 0 20px 50px -24px rgb(6 27 64 / 0.15);
+}
+
+.cla-prefooter {
+  border-radius: 1.25rem;
+  background: linear-gradient(120deg, #041530 0%, var(--color-cla-navy) 40%, #0a2d5c 100%);
+  box-shadow:
+    0 0 0 1px rgb(0 200 255 / 0.08) inset,
+    0 24px 60px -20px rgb(0 68 168 / 0.55);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cla-media-fade,
   .cla-hero-stagger__item,
   .reveal,
-  .cla-why-hub__ring {
+  .cla-why-hub__ring,
+  .cla-why-hub__ring::after,
+  .cla-why-hub__core,
+  .cla-service-card,
+  .cla-portfolio-card,
+  .cla-circle-arrow--outline {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;

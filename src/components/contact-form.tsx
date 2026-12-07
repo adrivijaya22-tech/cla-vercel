@@ -5,12 +5,12 @@ import type { Locale } from "@/lib/locale";
 export function ContactForm({ locale, whatsapp }: { locale: Locale; whatsapp: string }) {
   const labels =
     locale === "id"
-      ? { name: "Nama", email: "Email", message: "Pesan", submit: "Kirim via WhatsApp" }
-      : { name: "Name", email: "Email", message: "Message", submit: "Send via WhatsApp" };
+      ? { name: "Nama lengkap", email: "Email", message: "Ceritakan proyek Anda", submit: "Kirim via WhatsApp" }
+      : { name: "Full name", email: "Email", message: "Tell me about your project", submit: "Send via WhatsApp" };
 
   return (
     <form
-      className="reveal rounded-2xl border border-slate-200 bg-white p-8 shadow-sm"
+      className="reveal space-y-4"
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
@@ -21,19 +21,19 @@ export function ContactForm({ locale, whatsapp }: { locale: Locale; whatsapp: st
         window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
       }}
     >
-      <label className="block text-sm font-medium text-cla-navy">
+      <label className="block text-sm font-semibold text-cla-navy">
         {labels.name}
-        <input name="name" required className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
+        <input name="name" required className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
       </label>
-      <label className="mt-4 block text-sm font-medium text-cla-navy">
+      <label className="block text-sm font-semibold text-cla-navy">
         {labels.email}
-        <input name="email" type="email" required className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
+        <input name="email" type="email" required className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
       </label>
-      <label className="mt-4 block text-sm font-medium text-cla-navy">
+      <label className="block text-sm font-semibold text-cla-navy">
         {labels.message}
-        <textarea name="message" required rows={5} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
+        <textarea name="message" required rows={5} className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
       </label>
-      <button type="submit" className="cla-btn cla-btn--gradient mt-6 w-full sm:w-auto">
+      <button type="submit" className="cla-btn cla-btn--gradient mt-2 w-full sm:w-auto">
         {labels.submit}
       </button>
     </form>

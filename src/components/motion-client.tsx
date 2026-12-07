@@ -1,67 +1,103 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export function MotionClient() {
+  const pathname = usePathname();
+
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let cancelled = false;
+    const observers: IntersectionObserver[] = [];
+    const timeouts: number[] = [];
 
-    document.querySelectorAll<HTMLImageElement>(".cla-media-fade").forEach((img) => {
-      const show = () => requestAnimationFrame(() => img.classList.add("is-shown"));
-      if (img.complete && img.naturalWidth > 0) show();
-      else img.addEventListener("load", show, { once: true });
-    });
+    const run = () => {
+      if (cancelled) return;
 
-    const hero = document.querySelector(".cla-hero");
-    if (hero) {
-      const imgs = hero.querySelectorAll(".cla-hero__img");
-      let done = 0;
-      const ready = () => {
-        done += 1;
-        if (done >= imgs.length) hero.classList.add("cla-hero--ready");
-      };
-      if (imgs.length === 0) hero.classList.add("cla-hero--ready");
-      imgs.forEach((img) => {
-        const el = img as HTMLImageElement;
-        if (el.complete && el.naturalWidth > 0) ready();
-        else el.addEventListener("load", ready, { once: true });
+      document.querySelectorAll<HTMLImageElement>(".cla-media-fade").forEach((img) => {
+        img.classList.remove("is-shown");
+        const show = () => {
+          if (!cancelled) requestAnimationFrame(() => img.classList.add("is-shown"));
+        };
+        if (img.complete && img.naturalWidth > 0) show();
+        else img.addEventListener("load", show, { once: true });
       });
-    }
 
-    if (reduced) {
-      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
+      document.querySelectorAll(".cla-hero").forEach((hero) => {
+        hero.classList.remove("cla-hero--ready");
+        const imgs = hero.querySelectorAll(".cla-hero__img");
+        let done = 0;
+        const ready = () => {
+          done += 1;
+          if (done >= imgs.length) hero.classList.add("cla-hero--ready");
+        };
+        if (imgs.length === 0) {
+          hero.classList.add("cla-hero--ready");
+        } else {
+          imgs.forEach((img) => {
+            const el = img as HTMLImageElement;
+            if (el.complete && el.naturalWidth > 0) ready();
+            else el.addEventListener("load", ready, { once: true });
+          });
+          timeouts.push(
+            window.setTimeout(() => {
+              hero.classList.add("cla-hero--ready");
+            }, 900),
+          );
+        }
+      });
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 },
-    );
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const groups = document.querySelectorAll<HTMLElement>("[data-count-group]");
-    groups.forEach((group) => {
-      const ioCount = new IntersectionObserver(
+      document.querySelectorAll(".reveal").forEach((el) => {
+        el.classList.remove("is-visible");
+      });
+
+      if (reduced) {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const io = new IntersectionObserver(
         (entries) => {
-          if (!entries[0]?.isIntersecting) return;
-          ioCount.disconnect();
-          const items = [...group.querySelectorAll<HTMLElement>(".cla-count-up")];
-          items.forEach((el, i) => {
-            window.setTimeout(() => animateCount(el), i * 700);
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
           });
         },
-        { threshold: 0.15 },
+        { threshold: 0.12, rootMargin: "0px 0px -4% 0px" },
       );
-      ioCount.observe(group);
-    });
-  }, []);
+      observers.push(io);
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      document.querySelectorAll<HTMLElement>("[data-count-group]").forEach((group) => {
+        const ioCount = new IntersectionObserver(
+          (entries) => {
+            if (!entries[0]?.isIntersecting) return;
+            ioCount.disconnect();
+            const items = [...group.querySelectorAll<HTMLElement>(".cla-count-up")];
+            items.forEach((el, i) => {
+              timeouts.push(window.setTimeout(() => animateCount(el), i * 700));
+            });
+          },
+          { threshold: 0.15 },
+        );
+        observers.push(ioCount);
+        ioCount.observe(group);
+      });
+    };
+
+    const raf = requestAnimationFrame(() => requestAnimationFrame(run));
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      observers.forEach((o) => o.disconnect());
+      timeouts.forEach((id) => window.clearTimeout(id));
+    };
+  }, [pathname]);
 
   return null;
 }

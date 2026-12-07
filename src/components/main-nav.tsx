@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/lib/locale";
@@ -15,7 +15,7 @@ function isActive(pathname: string, href: string): boolean {
 function Chevron({ open }: { open: boolean }) {
   return (
     <svg
-      className={`h-4 w-4 opacity-70 transition ${open ? "rotate-180" : ""}`}
+      className={`h-4 w-4 opacity-70 transition-transform duration-200 ease-out ${open ? "rotate-180" : ""}`}
       viewBox="0 0 20 20"
       fill="currentColor"
       aria-hidden
@@ -29,17 +29,42 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
+const DROPDOWN_CLOSE_MS = 160;
+
 function ServicesDropdown({ locale, servicesActive }: { locale: Locale; servicesActive: boolean }) {
   const [open, setOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const labels = navMenu[locale];
   const serviceLabel = nav[locale].find((l) => l.href === "/layanan")?.label ?? "Layanan";
 
+  const showMenu = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    setOpen(true);
+  };
+
+  const hideMenu = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpen(false), DROPDOWN_CLOSE_MS);
+  };
+
+  useEffect(
+    () => () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    },
+    [],
+  );
+
   return (
-    <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+    <div className="relative" onMouseEnter={showMenu} onMouseLeave={hideMenu}>
       <Link
         href="/layanan"
-        className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition ${
-          servicesActive ? "bg-cla-light text-cla-primary" : "text-cla-text hover:bg-slate-100 hover:text-cla-primary"
+        className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+          open || servicesActive
+            ? "bg-cla-light text-cla-primary"
+            : "text-cla-text hover:bg-slate-100 hover:text-cla-primary"
         }`}
         aria-expanded={open}
         aria-haspopup="true"
@@ -47,36 +72,46 @@ function ServicesDropdown({ locale, servicesActive }: { locale: Locale; services
         {serviceLabel}
         <Chevron open={open} />
       </Link>
-      {open ? (
-        <div className="cla-nav-dropdown absolute left-1/2 top-full z-50 w-[min(22rem,calc(100vw-2rem))] -translate-x-1/2" role="menu">
-          <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xl shadow-slate-900/10">
-            <p className="border-b border-slate-100 bg-slate-50/90 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-cla-muted">
-              {labels.pickService}
-            </p>
-            <ul className="max-h-[70vh] overflow-y-auto py-1">
-              {services.map((service) => (
-                <li key={service.slug}>
-                  <Link
-                    href={`/layanan/${service.slug}`}
-                    className="block px-4 py-3 transition hover:bg-cla-light"
-                    role="menuitem"
-                  >
-                    <span className="font-semibold text-cla-navy">{service[locale].name}</span>
-                    <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-cla-muted">
-                      {service[locale].short}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="border-t border-slate-100 bg-slate-50/80 px-4 py-2.5">
-              <Link href="/layanan" className="text-sm font-semibold text-cla-primary hover:underline">
-                {labels.allServices}
-              </Link>
-            </div>
+      <div
+        className={`cla-nav-dropdown__panel absolute left-1/2 top-full z-50 w-[min(22rem,calc(100vw-2rem))] ${
+          open ? "cla-nav-dropdown__panel--open" : ""
+        }`}
+        role="menu"
+        aria-hidden={!open}
+      >
+        <div className="cla-nav-dropdown__bridge" aria-hidden />
+        <div className="cla-nav-dropdown__card overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-xl shadow-slate-900/10">
+          <p className="border-b border-slate-100 bg-slate-50/90 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-cla-muted">
+            {labels.pickService}
+          </p>
+          <ul className="max-h-[70vh] overflow-y-auto py-1">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link
+                  href={`/layanan/${service.slug}`}
+                  className="block px-4 py-3 transition-colors duration-150 hover:bg-cla-light"
+                  role="menuitem"
+                  tabIndex={open ? 0 : -1}
+                >
+                  <span className="font-semibold text-cla-navy">{service[locale].name}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-cla-muted">
+                    {service[locale].short}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="border-t border-slate-100 bg-slate-50/80 px-4 py-2.5">
+            <Link
+              href="/layanan"
+              className="text-sm font-semibold text-cla-primary transition-colors duration-150 hover:underline"
+              tabIndex={open ? 0 : -1}
+            >
+              {labels.allServices}
+            </Link>
           </div>
         </div>
-      ) : null}
+      </div>
     </div>
   );
 }

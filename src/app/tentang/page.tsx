@@ -17,6 +17,7 @@ export default async function AboutPage() {
         subtitle={a.bio}
         eyebrow={eyebrow}
         image="/images/cla/Blue-Lit Modern Coding Workspace-2.png"
+        imageOpacity={0.32}
       />
       <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-4 lg:grid-cols-2 lg:gap-16 lg:px-8">

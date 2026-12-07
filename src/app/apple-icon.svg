@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none" role="img" aria-label="CLA Web Developer">
+  <defs>
+    <linearGradient id="cla-orbit-lg" x1="22" y1="138" x2="158" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00c8ff" />
+      <stop offset="1" stop-color="#0866d9" />
+    </linearGradient>
+    <linearGradient id="cla-text-lg" x1="38" y1="118" x2="108" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#061b40" />
+      <stop offset="1" stop-color="#0044a8" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M26 117c-5-24 7-53 37-59 26-6 52 6 61 31"
+    stroke="url(#cla-orbit-lg)"
+    stroke-width="11"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path
+    d="M124 88 150 32"
+    stroke="url(#cla-orbit-lg)"
+    stroke-width="9"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path
+    d="M45 79h8.5l5.2-33h10l-5.2 33H72v7.2H45V79z"
+    fill="url(#cla-text-lg)"
+  />
+  <path
+    d="M79 79V46h17c6.6 0 11 4.2 11 10.4S102.6 67 96 67h-7.2v12H79zm10-19.6h6.4c2.8 0 4.6-1.4 4.6-3.6s-1.8-3.6-4.6-3.6H89V59.4z"
+    fill="url(#cla-text-lg)"
+  />
+  <path
+    d="M110 79.6c-9.6 0-16-6.4-16-16.4 0-10.2 6.6-16.8 16.8-16.8 9.4 0 15.6 6 15.6 15.6 0 1.4-.2 2.8-.4 4.2h-22.6c.8 4.2 3.8 6.2 7.6 6.2 3 0 5.2-1.4 6.2-3.6h9.4c-1.6 6.6-7.6 11-17.6 11zm6.6-19.8c-.6-3.2-3.2-5.4-6.8-5.4s-6.6 2.4-7.4 5.4h14.2z"
+    fill="url(#cla-text-lg)"
+  />
+</svg>

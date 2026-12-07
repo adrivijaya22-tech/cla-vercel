@@ -11,6 +11,7 @@ import {
   testimonials,
 } from "@/data/content";
 import { CircleArrow } from "@/components/circle-arrow";
+import { WhyChooseHub } from "@/components/why-choose-hub";
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -55,7 +56,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-20">
+      <section className="bg-slate-50 py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <h2 className="reveal text-center text-3xl font-bold text-cla-navy md:text-4xl">
             {h.servicesTitle}{" "}
@@ -130,11 +131,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-b from-white to-cla-light/80 py-16">
+      <section className="overflow-hidden bg-gradient-to-b from-white to-cla-light/80 py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <h2 className="reveal text-center text-2xl font-bold text-cla-navy">{h.whyTitle}</h2>
-          <p className="reveal mx-auto mt-2 max-w-lg text-center text-sm text-cla-muted">{h.whySubtitle}</p>
-          <MotionWhy items={why} />
+          <h2 className="reveal text-center text-xl font-bold text-cla-navy md:text-2xl">{h.whyTitle}</h2>
+          <p className="reveal mx-auto mt-2 max-w-lg text-center text-xs text-cla-muted md:text-sm">{h.whySubtitle}</p>
+          <WhyChooseHub items={why} />
         </div>
       </section>
 
@@ -168,21 +169,5 @@ export default async function HomePage() {
         </div>
       </section>
     </>
-  );
-}
-
-function MotionWhy({ items }: { items: { title: string; desc: string }[] }) {
-  return (
-    <div className="relative mx-auto mt-10 max-w-md pt-12 lg:max-w-3xl lg:pt-0">
-      <div className="cla-why-hub__ring pointer-events-none absolute left-1/2 top-0 h-24 w-24 -translate-x-1/2 rounded-full border border-dashed border-cla-primary/35 bg-cla-light/50 lg:relative lg:col-span-1 lg:mx-auto" />
-      <div className="relative z-[1] grid gap-3 lg:grid-cols-2">
-        {items.map((item) => (
-          <article key={item.title} className="reveal rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <h3 className="font-bold text-cla-navy">{item.title}</h3>
-            <p className="mt-1 text-sm text-cla-muted">{item.desc}</p>
-          </article>
-        ))}
-      </div>
-    </div>
   );
 }
