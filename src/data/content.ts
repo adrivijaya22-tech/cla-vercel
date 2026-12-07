@@ -79,52 +79,23 @@ export const home = {
   },
 };
 
-export const services = [
-  {
-    slug: "website-company-profile",
-    id: {
-      name: "Website Company Profile",
-      short: "Website profesional untuk menampilkan profil bisnis, layanan, dan informasi perusahaan.",
-    },
-    en: {
-      name: "Company Profile Website",
-      short: "A professional site for your business profile, services, and company information.",
-    },
-  },
-  {
-    slug: "landing-page",
-    id: {
-      name: "Landing Page",
-      short: "Halaman khusus untuk promosi produk, kampanye, atau meningkatkan konversi.",
-    },
-    en: {
-      name: "Landing Page",
-      short: "Focused pages for campaigns, product launches, and higher conversions.",
-    },
-  },
-  {
-    slug: "custom-web-application",
-    id: {
-      name: "Custom Web Application",
-      short: "Aplikasi berbasis web sesuai kebutuhan operasional dan proses bisnis.",
-    },
-    en: {
-      name: "Custom Web Application",
-      short: "Web applications aligned with your operations and business workflows.",
-    },
-  },
-  {
-    slug: "website-maintenance",
-    id: {
-      name: "Website Maintenance",
-      short: "Pemeliharaan website, perbaikan bug, pembaruan fitur, dan optimasi performa.",
-    },
-    en: {
-      name: "Website Maintenance",
-      short: "Ongoing care, bug fixes, feature updates, and performance tuning.",
-    },
-  },
+export const navMenu = {
+  id: { pickService: "Pilih layanan", allServices: "Lihat semua layanan" },
+  en: { pickService: "Choose a service", allServices: "View all services" },
+};
+
+export const aboutSkills = [
+  { name: "Laravel & PHP", level: { id: "Mahir", en: "Advanced" } },
+  { name: "UI Implementation", level: { id: "Mahir", en: "Advanced" } },
 ];
+
+export const aboutExperiences: {
+  sort: number;
+  id: { title: string; period?: string; description: string };
+  en: { title: string; period?: string; description: string };
+}[] = [];
+
+export { services } from "@/data/services";
 
 export const projects = [
   {

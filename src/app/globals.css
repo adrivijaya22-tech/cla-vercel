@@ -107,6 +107,73 @@ body {
   }
 }
 
+.cla-tech-pill {
+  @apply inline-flex items-center rounded-full border border-cla-primary/20 bg-cla-light/90 px-3.5 py-1.5 text-[0.8125rem] font-medium text-cla-primary;
+}
+
+.cla-nav-dropdown {
+  padding-top: 0.35rem;
+}
+
+.cla-value-icon {
+  @apply inline-flex items-center justify-center rounded-full border border-cla-primary/20 text-cla-primary;
+}
+
+.cla-process-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cla-process-timeline__item {
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 2.5rem;
+}
+
+.cla-process-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+@media (min-width: 1024px) {
+  .cla-process-timeline__item {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 2rem;
+    padding-bottom: 3rem;
+  }
+
+  .cla-process-timeline__marker::after {
+    content: "";
+    position: absolute;
+    top: 4.5rem;
+    bottom: -3rem;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, rgb(8 102 217 / 0.35), rgb(8 102 217 / 0.08));
+  }
+
+  .cla-process-timeline__item:last-child .cla-process-timeline__marker::after {
+    display: none;
+  }
+}
+
+.cla-process-timeline__marker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cla-process-timeline__number {
+  @apply text-xs font-extrabold tracking-wider text-cla-primary;
+}
+
+.cla-process-timeline__card {
+  @apply rounded-2xl border border-slate-200 bg-white px-7 py-6 shadow-[0_12px_40px_-20px_rgb(6_27_64/0.12)];
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cla-media-fade,
   .cla-hero-stagger__item,
